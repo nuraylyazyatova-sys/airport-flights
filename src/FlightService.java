@@ -11,6 +11,14 @@ public class FlightService {
         new Flight("KC 961", "Стамбул", ZonedDateTime.of(2026, 12, 25, 11, 0, 0, 0, ZONE), FlightStatus.SCHEDULED, 45)
     );
 
+    public List<Flight> search(String query) {
+        String text = query.trim().toLowerCase();
+        return flights.stream()
+            .filter(f -> f.getNumber().toLowerCase().contains(text)
+                      || f.getDestination().toLowerCase().contains(text))
+            .toList();
+    }
+
     public List<Flight> getAll() {
         return flights;
     }
