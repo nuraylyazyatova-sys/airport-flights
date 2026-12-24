@@ -53,10 +53,34 @@ public class Main {
 
         JFrame frame = new JFrame("Әуежай: рейстер кестесі");
         frame.add(top, BorderLayout.NORTH);
-        frame.add(new JScrollPane(new JTable(model)), BorderLayout.CENTER);
+                JTable table = new JTable(model);
+        JButton boardButton = new JButton("Отырғызу");
+        boardButton.addActionListener(e -> board(frame, table));
+        frame.add(new JScrollPane(table), BorderLayout.CENTER);
+        frame.add(boardButton, BorderLayout.SOUTH);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(800, 400);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
+    }
+        private static void board(JFrame frame, JTable table) {
+        int row = table.getSelectedRow();
+        if (row < 0) {
+            JOptionPane.showMessageDialog(frame, "Алдымен рейсті таңдаңыз");
+            return;
+        }
+        Flight flight = service.search((String) table.getValueAt(row, 0)).get(0);
+
+        JSpinner minutes = new JSpinner(new SpinnerNumberModel(60, 0, 600, 5));
+        JCheckBox security = new JCheckBox("Қауіпсіздік тексеруінен өтті");
+        Object[] fields = {"Ұшуға дейін қанша минут бұрын тіркелді:", minutes, security};
+        int answer = JOptionPane.showConfirmDialog(frame, fields, "Отырғызу", JOptionPane.OK_CANCEL_OPTION);
+        if (answer != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        var checkInTime = flight.getDepartureTime().minusMinutes((Integer) minutes.getValue());
+        boolean allowed = new BoardingService().canBoard(flight, checkInTime, security.isSelected());
+        JOptionPane.showMessageDialog(frame, allowed ? "Отырғызуға рұқсат" : "Отырғызуға рұқсат жоқ");
     }
 }
