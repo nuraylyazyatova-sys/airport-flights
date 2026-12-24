@@ -11,7 +11,7 @@ public class Main {
     private static void createWindow() {
         FlightService service = new FlightService();
         DateTimeFormatter format = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
-        String[] columns = {"Рейс", "Бағыт", "Ұшу уақыты", "Мәртебе"};
+        String[] columns = {"Рейс", "Бағыт", "Ұшу уақыты", "Мәртебе", "Терминал"};
         DefaultTableModel model = new DefaultTableModel(columns, 0);
 
         for (Flight f : service.getAll()) {
@@ -19,7 +19,8 @@ public class Main {
                 f.getNumber(),
                 f.getDestination(),
                 f.getDepartureTime().format(format),
-                f.getStatus()
+                f.getStatus(),
+                f.getTerminal()
             });
         }
 
