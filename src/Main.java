@@ -62,6 +62,15 @@ public class Main {
         frame.setSize(800, 400);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
+        
+        StringBuilder news = new StringBuilder();
+        for (Flight f : service.getAll()) {
+            String message = new NotificationService().messageFor(f);
+            if (!message.isEmpty()) {
+                news.append(message).append(System.lineSeparator());
+            }
+        }
+        JOptionPane.showMessageDialog(frame, news.toString(), "Хабарландыру", JOptionPane.INFORMATION_MESSAGE);
     }
         private static void board(JFrame frame, JTable table) {
         int row = table.getSelectedRow();
