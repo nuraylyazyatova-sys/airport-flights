@@ -22,4 +22,10 @@ public class FlightService {
     public List<Flight> getAll() {
         return flights;
     }
+
+    public List<Flight> findDelayed() {
+        return flights.stream()
+            .filter(f -> f.getDelayMinutes() > 0)
+            .toList();
+    }
 }
