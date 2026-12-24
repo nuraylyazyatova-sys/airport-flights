@@ -50,6 +50,10 @@ public class Main {
         top.add(new JLabel("Іздеу:"));
         top.add(searchField);
         top.add(delayedOnly);
+                JButton mapButton = new JButton("Терминал схемасы");
+        mapButton.addActionListener(e -> JOptionPane.showMessageDialog(null,
+            new ImageIcon("resources/airport-terminal.png"), "Терминал схемасы", JOptionPane.PLAIN_MESSAGE));
+        top.add(mapButton);
 
         JFrame frame = new JFrame("Әуежай: рейстер кестесі");
         frame.add(top, BorderLayout.NORTH);
